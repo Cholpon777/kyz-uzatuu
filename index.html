@@ -76,6 +76,9 @@ li span{background:#eaf4fd;padding:2px 16px;border-radius:20px;font-size:1.12em}
 .adr{margin-top:8px}
 .girls{display:grid;grid-template-columns:29fr 10fr 34fr;align-items:end;max-width:620px;margin:34px auto 0}.girls svg{width:100%}.girls .o{align-self:center;width:170%;margin-left:-35%}
 .k{position:absolute;width:clamp(74px,20vw,120px);top:12px;left:12px}.k1{left:auto;right:12px;transform:scaleX(-1)}.k2{top:auto;bottom:12px;transform:scaleY(-1)}.k3{inset:auto 12px 12px auto;transform:scale(-1)}
+.vib{font:400 46px/1.25 "Great Vibes","Cormorant Garamond",Georgia,serif!important}p.vib{font-size:min(44px,9.2vw)!important}p.own{font-size:32px!important;margin-top:14px;color:var(--deep)}.ue{position:relative;display:inline-block}.ue svg{position:absolute;left:0;top:0;width:1em;height:1.25em;overflow:visible;margin:0}
+#mus{position:fixed;z-index:20;top:max(10px,env(safe-area-inset-top));right:12px;width:50px;height:50px;padding:0;border:0;border-radius:50%;background:#ffffffe6;color:var(--deep);box-shadow:0 6px 20px -8px #173f8666;cursor:pointer;transition:opacity .6s}#mus svg{width:26px;height:26px}#mus .x{display:none}#mus.off .x{display:inline}#mus.off{color:#6d8dbb}.shut #mus{opacity:0;visibility:hidden}.shut:has(#env.wait) #mus,.shut:has(#env.open) #mus{opacity:1;visibility:visible}
+@media(max-width:374px){#mus{top:70px}}.vib.nm{font-size:min(68px,17vw)!important;margin-top:6px;color:var(--deep)}[lang=ja] h2.vib{font:600 25px/1.6 "Shippori Mincho",serif!important}
 footer{position:relative;padding:40px 20px 0}
 footer img{display:block;width:max(100vw,820px);margin:10px 0 0 50%;transform:translateX(-50%)}
 .pt{position:fixed;top:-60px;width:26px;pointer-events:none;animation:f linear infinite}
@@ -87,7 +90,7 @@ footer img{display:block;width:max(100vw,820px);margin:10px 0 0 50%;transform:tr
 </defs></svg>
 <nav aria-label="Language"><button data-l="ky">KG</button><button data-l="ru">RU</button><button data-l="en">EN</button><button data-l="ja">日本語</button></nav>
 
-<button id="env"><span class="back"></span><span class="stage"><video id="vid" src="img/intro.mp4?v=2" poster="img/intro.webp" playsinline preload="auto"></video></span>
+<button id="env"><span class="back"></span><span class="stage"><video id="vid" src="img/intro.mp4?v=3" muted poster="img/intro.webp" playsinline preload="auto"></video></span>
 <span class="who"><span class="big" data-t="kyz"></span><span class="n" data-t="name"></span></span><span class="tap" data-t="yt"></span></button>
 
 <main>
@@ -107,8 +110,8 @@ footer img{display:block;width:max(100vw,820px);margin:10px 0 0 50%;transform:tr
 <div class="strip" style="background-position:50% 20%" role="presentation"></div>
 <section id="rsvp" style="padding-bottom:20px"><h2 data-t="rs"></h2><svg class="o dv" viewBox="0 0 300 44" aria-hidden="true"><use href="#dv"/></svg><p data-t="rsx" style="margin-top:14px"></p><a class="btn" id="yes" data-t="yes" target="_blank" rel="noopener" href="https://wa.me/996700230177"></a><p style="margin-top:12px">WhatsApp: +996 700 230 177</p></section>
 <section id="cnt" style="padding-top:20px"><canvas id="bloom" width="840" height="840" aria-hidden="true"></canvas><div id="left"><p id="pre"></p><div id="n"></div><p id="post"></p></div></section>
-<footer><svg class="o" width="150" viewBox="0 0 200 200" aria-hidden="true"><use href="#med"/></svg><h2 data-t="wait" style="margin-top:18px"></h2><p class="big" data-t="name"></p><img src="img/gar.webp" alt=""></footer>
-</main><button id="next"><span></span><svg viewBox="0 0 26 30" aria-hidden="true"><path d="M3 3l10 10L23 3M3 15l10 10 10-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<footer><svg class="o" width="150" viewBox="0 0 200 200" aria-hidden="true"><use href="#med"/></svg><h2 class="vib" data-t="wait" style="margin-top:18px"></h2><p class="vib nm" data-t="name"></p><img src="img/gar.webp" alt=""></footer>
+</main><audio id="song" src="img/song.m4a?v=1" preload="auto" loop></audio><button id="mus" aria-label="Музыка" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.8" fill="currentColor"/><circle cx="17.5" cy="16" r="2.8" fill="currentColor"/><path class="x" d="M3 3l18 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button id="next"><span></span><svg viewBox="0 0 26 30" aria-hidden="true"><path d="M3 3l10 10L23 3M3 15l10 10 10-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <script>{
 const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
 const T={
@@ -117,10 +120,12 @@ ru:{st:'Начало кыз узатуу',std:'25 июля 2027, воскрес�
 en:{st:'The Kyz Uzatuu begins',std:'Sunday, 25 July 2027',down:'Scroll down',next:'Next',rs:'Will you join us?',rsx:'Please confirm on WhatsApp that you are coming.',yes:'Yes, I will come',msg:'Hello Cholpon! Yes, I will come to your Kyz Uzatuu on 25 July 2027. My name is: ',kyz:'Kyz Uzatuu',name:'Cholpon',date:'25 July 2027',dear:'Dear guests',text:'With all my heart, I invite you to my Kyz Uzatuu. Please share the joy of this day with me.',month:'July 2027',w:'Mo Tu We Th Fr Sa Su',where:'Venue',place:'Ak-Keme',adr:'171 Bakeev Street, Ozgorush village, Bakay‑Ata District, Talas Region, Kyrgyzstan',trad:'What is Kyz Uzatuu?',tradx:'It is a celebration held at the home of the bride’s parents before the wedding. Those closest to her give their blessing and see her off to her new family.',prog:'Programme',p1:'Welcoming guests',p2:'Festive table (dastorkon)',p3:'Blessing (bata)',p4:'Farewell to the bride',yt:'Open the doors',map:'Open the map',wait:'I look forward to seeing you',left:n=>['The celebration is in',n==1?'day':'days'],today:'The celebration is today!'},
 ja:{st:'クズ・ウザトゥー開始',std:'2027年7月25日（日）',down:'下へお進みください',next:'次へ',rs:'ご出席のご連絡',rsx:'ご出席いただける方は、WhatsAppでお知らせください。',yes:'はい、出席します',msg:'Cholponさん、こんにちは。2027年7月25日のクズ・ウザトゥーに出席します。名前：',kyz:'クズ・ウザトゥー',name:'Cholpon',date:'2027年7月25日（日）',dear:'大切な皆さまへ',text:'キルギスの伝統的な祝宴「クズ・ウザトゥー」に、心よりご招待申し上げます。この喜びの日を、ご一緒にお祝いいただけましたら幸いです。',month:'2027年7月',w:'月 火 水 木 金 土 日',where:'会場',place:'アク・ケメ',adr:'キルギス共和国 タラス州 バカイ・アタ地区 オズゴルシュ村 バケーエフ通り171',trad:'クズ・ウザトゥーとは',tradx:'結婚式を前に、花嫁の実家で開かれるお祝いの宴です。親しい人々が花嫁に祝福の言葉「バタ」を贈り、新しい家族のもとへ送り出します。',prog:'プログラム',p1:'お客様のお迎え',p2:'お祝いのお食事',p3:'祝福の言葉（バタ）',p4:'花嫁の見送り',yt:'扉を開く',map:'地図を開く',wait:'お会いできる日を楽しみにしております',left:()=>['祝宴まで','日'],today:'祝宴は本日です'}};
 const days=()=>{const k=new Date(Date.now()+216e5);return Math.round((Date.UTC(2027,6,25)-Date.UTC(k.getUTCFullYear(),k.getUTCMonth(),k.getUTCDate()))/864e5)};
-let lang;
+let lang,gv=false;
+const vib=()=>gv&&all('.vib').forEach(e=>{const x=e.textContent;e.classList.remove('pl');if(!/[үө]/.test(x))return e.removeAttribute('aria-label');e.setAttribute('aria-label',x);e.innerHTML=x.replace(/ө/g,'ɵ').replace(/ү/g,'<span class="ue">v<svg viewBox="0 0 100 125"><path d="M23 80C22 91 18 103 13 114" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></svg></span>')});
+document.fonts.load('46px "Great Vibes"','Ж').then(f=>{if(f.length){gv=true;vib()}}).catch(()=>{});
 const set=l=>{lang=l;const t=T[l],n=days();document.documentElement.lang=l;all('[data-t]').forEach(e=>{e.textContent=t[e.dataset.t];if(e.tagName=='H2')e.classList.toggle('pl',/[үөң]/i.test(e.textContent))});
 $('#yes').href='https://wa.me/996700230177?text='+encodeURIComponent(t.msg);
-all('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l));dispatchEvent(new Event('lang'));
+all('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l));dispatchEvent(new Event('lang'));vib();
 $('#cal').innerHTML=t.w.split(' ').map(d=>`<span class="w">${d}</span>`).join('')+'<span></span>'.repeat(3)+Array.from({length:31},(_,i)=>`<span${i==24?' class="d"':''}>${i+1}</span>`).join('');
 const [a,b]=t.left(n);$('#pre').textContent=n>0?a:n==0?t.today:'';$('#n').textContent=n>0?n:'';$('#post').textContent=n>0?b:''};
 let sv;try{sv=localStorage.getItem('l')}catch{}
@@ -131,8 +136,13 @@ all('nav button').forEach(b=>b.onclick=()=>{set(b.dataset.l);try{localStorage.se
 $('main').inert=true;
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const env=$('#env'),vid=$('#vid');let step=0;
-const gone=()=>{if(step>1)return;step=2;env.classList.add('open','gone');document.body.classList.remove('shut');$('main').inert=false;scrollTo(0,0);setTimeout(peek,4500)};
-env.onclick=()=>{if(step==1&&vid.currentTime>1){vid.pause();gone()}if(step)return;step=1;env.classList.add('wait');
+const gone=()=>{if(step>1)return;step=2;env.classList.add('open','gone');document.body.classList.remove('shut');$('main').inert=false;scrollTo(0,0);startSong();setTimeout(peek,4500)};
+const song=$('#song'),mus=$('#mus');let on=true,want=false;
+const sing=()=>{if(on&&want&&!document.hidden)song.play().catch(()=>addEventListener('click',sing,{once:true}))};
+const startSong=()=>{if(!want){want=true;sing()}};
+mus.onclick=e=>{e.stopPropagation();on=!on;mus.classList.toggle('off',!on);mus.setAttribute('aria-pressed',on);on?sing():song.pause()};
+document.addEventListener('visibilitychange',()=>document.hidden?song.pause():sing());
+env.onclick=()=>{if(!step)startSong();if(step==1&&vid.currentTime>1){vid.pause();gone()}if(step)return;step=1;env.classList.add('wait');
 vid.play().catch(()=>{vid.muted=true;return vid.play()}).catch(gone);
 setTimeout(()=>{if(vid.currentTime<.1)gone()},25000);setTimeout(gone,45000)};
 vid.addEventListener('timeupdate',()=>{if(step!=1)return;if(vid.currentTime>0){env.classList.remove('wait');env.classList.add('open')}if(vid.currentTime>=4.2)gone()});
