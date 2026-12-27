@@ -43,6 +43,7 @@ nav [aria-pressed=true]{background:var(--deep);color:#fff}
 .who span{display:block}.who .n{font:400 clamp(64px,18vw,96px)/1.1 'Great Vibes',cursive}
 #env .tap{left:50%;translate:-50%;bottom:max(11%,64px);background:#ffffffeb;border-radius:40px;padding:12px 30px;box-shadow:0 12px 26px -10px #0b2a65aa;white-space:nowrap;transition:opacity .4s}
 .open .who,.open .tap{opacity:0}
+.wait .tap::after{content:"";display:inline-block;width:.8em;height:.8em;margin-left:.6em;vertical-align:-.08em;border:2px solid #1b4fa8;border-top-color:#0000;border-radius:50%;animation:sp 1s linear infinite!important}@keyframes sp{to{rotate:1turn}}
 .gone#env{opacity:0;visibility:hidden}
 /* hero */
 #hero{overflow:clip;max-width:none;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:84px 18px 40px;perspective:900px}
@@ -80,7 +81,7 @@ footer img{display:block;width:max(100vw,820px);margin:10px 0 0 50%;transform:tr
 </defs></svg>
 <nav aria-label="Language"><button data-l="ky">KG</button><button data-l="ru">RU</button><button data-l="en">EN</button><button data-l="ja">日本語</button></nav>
 
-<button id="env"><span class="back"></span><span class="stage"><video id="vid" src="img/intro.mp4" poster="img/intro.webp" playsinline preload="auto"></video></span>
+<button id="env"><span class="back"></span><span class="stage"><video id="vid" src="img/intro.mp4?v=2" poster="img/intro.webp" playsinline preload="auto"></video></span>
 <span class="who"><span class="big" data-t="kyz"></span><span class="n" data-t="name"></span></span><span class="tap" data-t="yt"></span></button>
 
 <main>
@@ -122,10 +123,11 @@ all('nav button').forEach(b=>b.onclick=()=>{set(b.dataset.l);try{localStorage.se
 $('main').inert=true;
 const env=$('#env'),vid=$('#vid');let step=0;
 const gone=()=>{if(step>1)return;step=2;env.classList.add('open','gone');document.body.classList.remove('shut');$('main').inert=false;scrollTo(0,0)};
-env.onclick=()=>{if(step==1)vid.pause();if(step)return gone();step=1;env.classList.add('open');
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)return gone();
-vid.play().catch(()=>{vid.muted=true;return vid.play()}).catch(gone);setTimeout(()=>{if(vid.currentTime<.1)gone()},6000)};
-vid.addEventListener('timeupdate',()=>{if(step==1&&vid.currentTime>=4.2)gone()});vid.addEventListener('ended',gone);vid.addEventListener('error',()=>{if(step==1)gone()});
+env.onclick=()=>{if(step==1&&vid.currentTime>1){vid.pause();gone()}if(step)return;step=1;env.classList.add('wait');
+vid.play().catch(()=>{vid.muted=true;return vid.play()}).catch(gone);
+setTimeout(()=>{if(vid.currentTime<.1)gone()},25000);setTimeout(gone,45000)};
+vid.addEventListener('timeupdate',()=>{if(step!=1)return;if(vid.currentTime>0){env.classList.remove('wait');env.classList.add('open')}if(vid.currentTime>=4.2)gone()});
+vid.addEventListener('ended',gone);vid.addEventListener('error',()=>{if(step==1)gone()});
 // blooming rose follows the scroll
 const N=20,cx=$('#bloom').getContext('2d'),im=Array.from({length:N},(_,i)=>{const m=new Image;m.onload=()=>draw(true);m.src=`img/b${i}.webp`;return m});let last=-1;
 const draw=f=>{const r=$('#bloom').getBoundingClientRect(),p=(innerHeight-r.top-r.height*.35)/(innerHeight*.6),i=Math.max(0,Math.min(N-1,Math.round(p*(N-1))));if((i!=last||f)&&im[i].complete&&im[i].naturalWidth){last=i;cx.clearRect(0,0,840,840);cx.drawImage(im[i],0,0,840,840)}};
